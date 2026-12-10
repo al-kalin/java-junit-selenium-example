@@ -11,12 +11,13 @@ public class BaseTest {
 
     protected WebDriver driver;
     protected DriverFactory driverFactory;
+    protected FrameworkConfig frameworkConfig;
 
     /**
      * Initializes the test configuration and browser factory.
      */
     public BaseTest() {
-        FrameworkConfig frameworkConfig = new FrameworkConfig();
+        this.frameworkConfig = new FrameworkConfig();
         this.driverFactory = new DriverFactory(frameworkConfig);
     }
 
