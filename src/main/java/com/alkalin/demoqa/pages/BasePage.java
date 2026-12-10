@@ -1,5 +1,7 @@
 package com.alkalin.demoqa.pages;
 
+import com.alkalin.demoqa.config.FrameworkConfig;
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.By;
@@ -15,10 +17,20 @@ public class BasePage {
     protected String url;
     protected WebDriverWait wait;
 
-    public BasePage(WebDriver driver, String url) {
+    /**
+     * Initializes the base page with WebDriver and framework configuration.
+     *
+     * @param driver the WebDriver instance
+     * @param url the page URL
+     * @param frameworkConfig the framework configuration
+     */
+    public BasePage(WebDriver driver, String url, FrameworkConfig frameworkConfig) {
         this.driver = driver;
         this.url = url;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(
+                driver,
+                Duration.ofSeconds(frameworkConfig.getTimeout())
+        );
     }
 
     public void open() {
