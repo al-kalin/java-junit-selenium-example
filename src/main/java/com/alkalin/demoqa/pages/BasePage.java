@@ -56,4 +56,56 @@ public class BasePage {
     public boolean waitForElementInvisibility(By locator) {
         return wait.until(ExpectedConditions.invisibilityOfElementLocated(locator));
     }
+
+    /**
+     * Clicks an element after waiting until it becomes clickable.
+     *
+     * @param locator the locator used to find the element
+     */
+    public void click(By locator) {
+        waitForElementClickable(locator).click();
+    }
+
+    /**
+     * Enters text into an element after waiting until it becomes visible.
+     *
+     * @param locator the locator used to find the element
+     * @param text the text to enter
+     */
+    public void sendKeys(By locator, String text) {
+        waitForElementVisibility(locator).sendKeys(text);
+    }
+
+    /**
+     * Gets the text of an element after waiting until it becomes visible.
+     *
+     * @param locator the locator used to find the element
+     * @return the visible text of the element
+     */
+    public String getText(By locator) {
+        return waitForElementVisibility(locator).getText();
+    }
+
+    /**
+     * Gets the value of an element's attribute after waiting until it becomes visible.
+     *
+     * @param locator the locator used to find the element
+     * @param attribute the name of the attribute
+     * @return the value of the specified attribute
+     */
+    public String getAttribute(By locator, String attribute) {
+        return waitForElementVisibility(locator).getAttribute(attribute);
+    }
+
+    /**
+     * Checks whether an element is displayed on the page.
+     *
+     * @param locator the locator used to find the element
+     * @return true if the element exists and is displayed, otherwise false
+     */
+    public boolean isDisplayed(By locator) {
+        List<WebElement> elements = driver.findElements(locator);
+
+        return !elements.isEmpty() && elements.get(0).isDisplayed();
+    }
 }
